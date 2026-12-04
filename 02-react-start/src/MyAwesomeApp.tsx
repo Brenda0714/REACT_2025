@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
     const FirstName = 'Brenda';
     const LastName = 'Cavazos';
     
@@ -10,7 +12,17 @@
         country: 'Mexico'
     }
 
+    const myStyles: CSSProperties = {
+        
+            backgroundColor: '#fafafa',
+            borderRadius: isActive ? 10 : 20,
+            padding: 10,
+            color: '#3d067c',
+            margin: 10
+        
+    };
 export function MyAwesomeApp() {
+
 
     return (
         <>
@@ -22,7 +34,10 @@ export function MyAwesomeApp() {
 // ternario para que aparezca en la pantalla el booleano
         <h1>{isActive ? 'Activo' : 'No activo'}</h1> 
 
-        <p>{JSON.stringify(address)}</p>
+        <p style={myStyles}> 
+            {JSON.stringify(address)}
+        </p>
+        
         </>
     );
 }
