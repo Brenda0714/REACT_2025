@@ -7,12 +7,18 @@ const mystyle: CSSProperties = {
     gap: 10,
     marginTop: 10
 }
-export const ItemCounter = () => {
+
+interface Props {
+    name: string,
+    quantity: number | undefined;
+}
+
+export const ItemCounter = ({name, quantity}: Props) => {
   return (
     <section style={mystyle}>
-        <span style={{width: 150}}>Nintendo Switch 2</span>
+        <span style={{width: 150}}> {name}  </span>
         <button>+1</button>
-        <span>10</span>
+        <span>{quantity}</span>
         <button>-1</button>
     </section>
 
